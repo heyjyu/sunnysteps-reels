@@ -1,0 +1,20 @@
+name: Buffer IG Auto-Refill
+
+on:
+  schedule:
+    # Daily 14:30 UTC = 23:30 KST (30 min after 14:00Z IG Reel publishes)
+    - cron: '30 14 * * *'
+  workflow_dispatch:
+
+jobs:
+  refill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refill open Buffer IG slots
+        env:
+          SUNNYSTEPS_BUFFER_TOKEN: ${{ secrets.SUNNYSTEPS_BUFFER_TOKEN }}
+        run: python3 scripts/buffer_refill.py
